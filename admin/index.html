@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feminine Flame Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-container admin-header-inner">
+      <div>
+        <p class="admin-brand">Feminine Flame Admin</p>
+        <p class="admin-subtitle">Manage bookings, eBooks, and message requests</p>
+      </div>
+      <a class="btn btn-secondary" href="../index.html">View Site</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <section class="admin-section">
+      <div class="admin-block">
+        <div class="admin-block-header">
+          <h2>Bookings</h2>
+          <p>All session requests are stored here. A booking notification is also meant to be sent to <strong>coachlucy8@gmail.com</strong>.</p>
+        </div>
+        <div id="booking-list" class="admin-list"></div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-header">
+          <h2>Messages</h2>
+          <p>Messages from people who want to connect appear below.</p>
+        </div>
+        <div id="message-list" class="admin-list"></div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-header">
+          <h2>eBook Manager</h2>
+          <p>Add new eBooks, update the price, or remove items from the store.</p>
+        </div>
+        <form id="ebook-form" class="ebook-form">
+          <label for="ebook-title">Title</label>
+          <input id="ebook-title" type="text" placeholder="eBook title" required />
+
+          <label for="ebook-description">Description</label>
+          <textarea id="ebook-description" rows="3" placeholder="Short eBook description" required></textarea>
+
+          <label for="ebook-price">Price</label>
+          <input id="ebook-price" type="number" min="0" step="0.01" placeholder="9.99" required />
+
+          <button class="btn btn-primary" type="submit">Add eBook</button>
+        </form>
+        <div id="ebook-table" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>Admin panel uses browser storage for demo data. Refresh the page after changes to confirm it loaded correctly.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

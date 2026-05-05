@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feminine Flame | Self-Worth & Confidence Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <img class="brand-logo" src="WhatsApp Image 2026-05-05 at 14.16.09.jpeg" alt="Feminine Flame logo" />
+        <div>
+          <p class="brand-label">Feminine Flame</p>
+          <p class="brand-subtitle">Self-Worth & Confidence Coaching</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#sessions">Book</a>
+        <a href="#ebooks">eBooks</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="btn btn-primary" onclick="document.getElementById('booking-form').scrollIntoView({behavior:'smooth'})">Book a Session</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Empower your inner woman</span>
+          <h1>Discover confidence, value, and feminine strength with guided coaching.</h1>
+          <p>Feminine Flame helps women transform self-doubt into radiant self-worth through compassionate support, mindful strategy, and meaningful accountability.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('booking-form').scrollIntoView({behavior:'smooth'})">Book your session</button>
+            <a class="btn btn-secondary" href="#ebooks">Browse eBooks</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="feature-card">
+            <h3>Coaching for women who want to</h3>
+            <ul>
+              <li>Increase self-trust</li>
+              <li>Set confident boundaries</li>
+              <li>Celebrate personal growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light" id="about">
+      <div class="container section-grid">
+        <div>
+          <h2>About Feminine Flame</h2>
+          <p>Feminine Flame is dedicated to women who want to reclaim their inner authority and nurture a stronger sense of worth. Through one-on-one sessions, supportive resources, and inspirational eBooks, every woman can step into her power.</p>
+        </div>
+        <div class="info-cards">
+          <article class="info-card">
+            <h3>Growth-Focused</h3>
+            <p>Personalized coaching plans built around your unique dreams and strengths.</p>
+          </article>
+          <article class="info-card">
+            <h3>Practical Support</h3>
+            <p>Tools for better communication, emotional resilience, and self-compassion.</p>
+          </article>
+          <article class="info-card">
+            <h3>Care & Confidence</h3>
+            <p>A safe space to be seen, heard, and empowered as your authentic self.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-booking" id="sessions">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <span class="eyebrow">Reserve a session</span>
+          <h2>Book a confidence coaching session</h2>
+          <p>Choose a 60-minute session to explore your values, set goals, and move forward with clarity.</p>
+          <ul class="booking-benefits">
+            <li>Self-worth assessment</li>
+            <li>Confidence-building strategies</li>
+            <li>Action plan for lasting change</li>
+          </ul>
+        </div>
+        <div class="booking-form-card">
+          <form id="booking-form" class="booking-form" onsubmit="return submitBooking(event)">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+            <label for="sessionType">Session Type</label>
+            <select id="sessionType" name="sessionType" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="Discovery Session">Discovery Session</option>
+              <option value="Confidence Boost">Confidence Boost</option>
+              <option value="Self-Worth Deep Dive">Self-Worth Deep Dive</option>
+            </select>
+
+            <label for="message">What would you like to focus on?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share what matters most" required></textarea>
+
+            <button class="btn btn-primary" type="submit">Send Booking Request</button>
+            <p id="booking-feedback" class="form-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light" id="ebooks">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Resource library</span>
+          <h2>Curated eBooks to support your journey</h2>
+          <p>Download practical workbooks and guides created for women building confidence and self-love.</p>
+        </div>
+        <div id="ebook-list" class="ebook-grid"></div>
+        <p id="ebook-empty" class="empty-state">No eBooks are available yet. The coach will add them through the admin panel shortly.</p>
+      </div>
+    </section>
+
+    <section class="section-contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Let’s connect</h2>
+          <p>Ready to begin? Send a message and receive details about availability, packages, and the next steps.</p>
+        </div>
+        <form class="contact-form" onsubmit="return submitContact(event)">
+          <label for="contactName">Name</label>
+          <input type="text" id="contactName" name="contactName" placeholder="Your name" required />
+
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="contactEmail" placeholder="you@example.com" required />
+
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="contactMessage" rows="4" placeholder="Tell me how I can support you" required></textarea>
+
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p id="contact-feedback" class="form-feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Feminine Flame. Support for women seeking confidence, boundaries, and self-worth.</p>
+      <nav class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#sessions">Book</a>
+        <a href="#ebooks">eBooks</a>
+        <a href="admin/index.html">Admin</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
