@@ -7,6 +7,7 @@
   --accent: #d96d64;
   --accent-dark: #9f3d34;
   --shadow: 0 20px 45px rgba(97, 63, 55, 0.12);
+  --shadow-lg: 0 25px 60px rgba(97, 63, 55, 0.18);
   --radius: 22px;
 }
 
@@ -16,9 +17,10 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(180deg, #fffaf7 0%, #f4e7e0 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fffaf7 0%, #f4e7e0 50%, #ede3dc 100%);
   color: var(--text);
+  min-height: 100vh;
 }
 
 .admin-container {
@@ -28,7 +30,12 @@ body {
 
 .admin-header {
   background: rgba(255, 249, 246, 0.96);
+  backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(97, 63, 55, 0.08);
+  border-bottom: 1px solid rgba(217, 109, 100, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .admin-header-inner {
@@ -36,18 +43,79 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.2rem 0;
+  padding: 1.5rem 0;
 }
 
 .admin-brand {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
 }
 
 .admin-subtitle {
   margin: 0.35rem 0 0;
   color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Login Panel Styles */
+.admin-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.admin-login-panel .admin-container {
+  max-width: 500px;
+  width: 100%;
+}
+
+.admin-login-panel .admin-block {
+  background: var(--surface);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  padding: 3rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-login-panel .admin-block-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.admin-login-panel .admin-block-header h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.admin-login-panel .admin-block-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .admin-section {
@@ -60,36 +128,59 @@ body {
   background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 1.75rem;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.admin-block:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 .admin-block-header h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  color: var(--text);
 }
 
 .admin-block-header p {
   margin: 0;
   color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .admin-list {
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem;
   margin-top: 1.5rem;
 }
 
 .admin-item,
 .ebook-row {
-  background: var(--surface-soft);
+  background: linear-gradient(135deg, var(--surface-soft) 0%, rgba(247, 232, 227, 0.8) 100%);
   border-radius: 18px;
-  padding: 1rem 1.2rem;
+  padding: 1.3rem 1.5rem;
   display: grid;
   gap: 0.75rem;
+  border: 1px solid rgba(217, 109, 100, 0.08);
+  transition: all 0.3s ease;
+}
+
+.admin-item:hover,
+.ebook-row:hover {
+  box-shadow: 0 8px 20px rgba(97, 63, 55, 0.08);
+  border-color: rgba(217, 109, 100, 0.15);
+  transform: translateY(-1px);
 }
 
 .admin-item strong {
   display: inline-block;
   margin-bottom: 0.5rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
 }
 
 .item-row {
@@ -118,11 +209,24 @@ body {
 .ebook-row input,
 .ebook-row textarea {
   width: 100%;
-  border: 1px solid rgba(149, 132, 124, 0.3);
+  border: 2px solid rgba(149, 132, 124, 0.2);
   border-radius: 14px;
   padding: 0.9rem 1rem;
   background: #fff;
   color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.ebook-form input:focus,
+.ebook-form textarea:focus,
+.ebook-row input:focus,
+.ebook-row textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(217, 109, 100, 0.02);
+  box-shadow: 0 0 0 3px rgba(217, 109, 100, 0.1);
 }
 
 .ebook-row {
@@ -141,20 +245,80 @@ body {
   cursor: pointer;
   padding: 0.85rem 1.4rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(97, 63, 55, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
   color: white;
+  box-shadow: 0 4px 12px rgba(217, 109, 100, 0.25);
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 20px rgba(217, 109, 100, 0.35);
 }
 
 .btn-secondary {
   background: rgba(217, 109, 100, 0.12);
   color: var(--accent-dark);
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(217, 109, 100, 0.2);
+  border-color: var(--accent);
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: none;
+  animation: slideIn 0.3s ease-out;
+}
+
+.form-feedback:not(:empty) {
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-feedback.error {
+  background: rgba(217, 109, 100, 0.15);
+  color: var(--accent-dark);
+  border: 1px solid rgba(217, 109, 100, 0.3);
+}
+
+.form-feedback.success {
+  background: rgba(76, 175, 80, 0.15);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.3);
 }
 
 .admin-footer {
@@ -174,5 +338,40 @@ body {
   .ebook-row-controls {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .admin-brand {
+    font-size: 1.3rem;
+  }
+
+  .admin-login-panel {
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .admin-login-panel .admin-block {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  .admin-login-panel .admin-block-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .admin-block {
+    padding: 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .ebook-form label {
+    font-size: 0.95rem;
+  }
+
+  .admin-container {
+    width: calc(100% - 1rem);
   }
 }

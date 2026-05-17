@@ -13,53 +13,87 @@
         <p class="admin-brand">Feminine Flame Admin</p>
         <p class="admin-subtitle">Manage bookings, eBooks, and message requests</p>
       </div>
-      <a class="btn btn-secondary" href="../index.html">View Site</a>
+      <div class="admin-header-actions">
+        <button class="btn btn-secondary" id="logout-button" type="button" style="display:none">Logout</button>
+        <a class="btn btn-secondary" href="../index.html">View Site</a>
+      </div>
     </div>
   </header>
 
-  <main class="admin-container">
-    <section class="admin-section">
+  <section class="admin-login-panel" id="admin-login">
+    <div class="admin-container">
       <div class="admin-block">
         <div class="admin-block-header">
-          <h2>Bookings</h2>
-          <p>All session requests are stored here. A booking notification is also meant to be sent to <strong>coachlucy8@gmail.com</strong>.</p>
+          <h2>Admin Login</h2>
+          <p>Enter your credentials to access the dashboard and manage bookings, messages, and eBooks.</p>
         </div>
-        <div id="booking-list" class="admin-list"></div>
-      </div>
+        <form id="login-form" class="ebook-form">
+          <label for="admin-username">Username</label>
+          <input id="admin-username" type="text" placeholder="admin" required />
 
-      <div class="admin-block">
-        <div class="admin-block-header">
-          <h2>Messages</h2>
-          <p>Messages from people who want to connect appear below.</p>
-        </div>
-        <div id="message-list" class="admin-list"></div>
-      </div>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" placeholder="Password" required />
 
-      <div class="admin-block">
-        <div class="admin-block-header">
-          <h2>eBook Manager</h2>
-          <p>Add new eBooks, update the price, or remove items from the store.</p>
-        </div>
-        <form id="ebook-form" class="ebook-form">
-          <label for="ebook-title">Title</label>
-          <input id="ebook-title" type="text" placeholder="eBook title" required />
-
-          <label for="ebook-description">Description</label>
-          <textarea id="ebook-description" rows="3" placeholder="Short eBook description" required></textarea>
-
-          <label for="ebook-price">Price</label>
-          <input id="ebook-price" type="number" min="0" step="0.01" placeholder="9.99" required />
-
-          <button class="btn btn-primary" type="submit">Add eBook</button>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <p id="login-feedback" class="form-feedback"></p>
         </form>
-        <div id="ebook-table" class="admin-list"></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="admin-footer">
-    <p>Admin panel uses browser storage for demo data. Refresh the page after changes to confirm it loaded correctly.</p>
-  </footer>
+  <div id="admin-content" style="display:none">
+    <main class="admin-container">
+      <section class="admin-section">
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>Bookings</h2>
+            <p>All session requests are stored here. A booking notification is also meant to be sent to <strong>coachlucy8@gmail.com</strong>.</p>
+          </div>
+          <div id="booking-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>Messages</h2>
+            <p>Messages from people who want to connect appear below.</p>
+          </div>
+          <div id="message-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>eBook Orders</h2>
+            <p>View purchase requests and update order status once payment is confirmed.</p>
+          </div>
+          <div id="purchase-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>eBook Manager</h2>
+            <p>Add new eBooks, update the price, or remove items from the store.</p>
+          </div>
+          <form id="ebook-form" class="ebook-form">
+            <label for="ebook-title">Title</label>
+            <input id="ebook-title" type="text" placeholder="eBook title" required />
+
+            <label for="ebook-description">Description</label>
+            <textarea id="ebook-description" rows="3" placeholder="Short eBook description" required></textarea>
+
+            <label for="ebook-price">Price</label>
+            <input id="ebook-price" type="number" min="0" step="0.01" placeholder="9.99" required />
+
+            <button class="btn btn-primary" type="submit">Add eBook</button>
+          </form>
+          <div id="ebook-table" class="admin-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <p>Admin panel is now protected by login credentials for dashboard access.</p>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
